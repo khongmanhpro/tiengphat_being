@@ -261,6 +261,9 @@ textarea.input { resize: vertical; }
 
 .segmented { display: grid; padding: .3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 13px; gap: .25rem; margin-bottom: .9rem; }
 .level-tabs { grid-template-columns: repeat(5,minmax(0,1fr)); }
+.level-tabs-all { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.review-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.review-tabs button { gap: .3rem; font-size: .83rem; }
 .segmented button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: .4rem; color: var(--sub); border-radius: 9px; font-size: .9rem; font-weight: 720; }
 .segmented button:hover { color: var(--blue); }
 .segmented button[aria-pressed=true] { background: var(--blue-soft); color: var(--blue-bold); }

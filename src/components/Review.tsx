@@ -1,13 +1,13 @@
 import { useState } from 'react'
-import { BookOpen, CalendarDays, Check, Layers3 } from 'lucide-react'
-import { lessonsById, topicFor } from '../data'
-import type { Lesson } from '../data'
+import { BookOpen, CalendarDays, Check, ChevronRight, Layers3, ListTree } from 'lucide-react'
+import { lessonsById, levels, topicFor } from '../data'
+import type { Lesson, Level } from '../data'
 import { dueCards } from '../progress'
 import type { Card, Progress } from '../progress'
 import { normalize } from '../speech'
 import { AudioButton, ScreenTitle } from './common'
 
-type ReviewMode = 'scheduled' | 'starter' | 'practice'
+type ReviewMode = 'scheduled' | 'starter' | 'practice' | 'deck'
 type CardEntry = [id: string, card: Pick<Card, 'lessonId' | 'chunk'>]
 
 const grades = [[2, 'Khó', 'Ôn lại hôm nay'], [4, 'Ổn', 'Ôn đúng lịch'], [5, 'Dễ', 'Giãn lịch ôn dần']] as const
@@ -28,13 +28,22 @@ export function Review({ data, starterLesson, onGrade, onLesson, onLearn }: {
   const [seen, setSeen] = useState<string[]>([])
   const [revealed, setRevealed] = useState<string | null>(null)
   const [recall, setRecall] = useState('')
+  const [levelFilter, setLevelFilter] = useState<Level | 'all'>('all')
+  const [expandedId, setExpandedId] = useState<string | null>(null)
   const stored = Object.entries(data.cards).sort(([, first], [, second]) => first.due.localeCompare(second.due))
   const due = dueCards(data)
+  const deckEntries = stored.flatMap(([entryId, entryCard]) => {
+    const entryLesson = lessonsById[entryCard.lessonId]
+    const entryChunk = entryLesson?.chunks[entryCard.chunk]
+    if (!entryLesson || !entryChunk) return []
+    if (levelFilter !== 'all' && entryLesson.level !== levelFilter) return []
+    return [{ id: entryId, card: entryCard, lesson: entryLesson, chunk: entryChunk }]
+  })
   const starter = starterLesson.chunks.flatMap<CardEntry>((_, index) => {
     const id = `${starterLesson.id}:${index}`
     return data.cards[id] ? [] : [[id, { lessonId: starterLesson.id, chunk: index }]]
   })
-  const queue = mode === 'starter' ? starter : mode === 'practice' ? stored : due
+  const queue = mode === 'starter' ? starter : mode === 'practice' ? stored : mode === 'deck' ? [] : due
   const entry = queue.find(([id]) => !seen.includes(id))
   const [id, card] = entry ?? []
   const lesson = card ? lessonsById[card.lessonId] : undefined
@@ -55,9 +64,39 @@ export function Review({ data, starterLesson, onGrade, onLesson, onLearn }: {
   const nextReview = stored[0]?.[1].due
   const recalled = chunk && normalize(recall) === normalize(chunk[0])
   return <main className="page narrow">
-    <ScreenTitle title="Ôn tập flashcard">{mode === 'starter' ? 'Nghe và đọc từng cụm, rồi lưu vào kho để tập nhớ.' : mode === 'practice' ? 'Luyện thêm các thẻ đã học. Lịch ôn vẫn được giữ theo lượt chính.' : 'Thử nhớ cụm tiếng Pháp trước khi lật thẻ. Các cụm khó sẽ quay lại sớm hơn.'}</ScreenTitle>
-    {mode === 'scheduled' ? <div className="review-count"><span className="stat-pill cool"><Layers3 size={19} /> <strong>{due.length}</strong> thẻ đến hạn</span><span className="muted">{stored.length} thẻ trong kho</span></div>
-      : <div className="review-count"><span className="stat-pill cool">{mode === 'starter' ? <BookOpen size={18} /> : <Layers3 size={18} />} <strong>{seen.length}</strong> {mode === 'starter' ? 'cụm đã lưu' : 'thẻ đã luyện'}</span><button className="text-button" onClick={() => open('scheduled')}>Về lượt ôn chính</button></div>}
+    <ScreenTitle title="Ôn tập flashcard">{mode === 'starter' ? 'Nghe và đọc từng cụm, rồi lưu vào kho để tập nhớ.' : mode === 'practice' ? 'Luyện thêm các thẻ đã học. Lịch ôn vẫn được giữ theo lượt chính.' : mode === 'deck' ? 'Xem lại toàn bộ cụm đã học, lọc theo cấp độ.' : 'Thử nhớ cụm tiếng Pháp trước khi lật thẻ. Các cụm khó sẽ quay lại sớm hơn.'}</ScreenTitle>
+    {mode !== 'starter' && <div className="segmented review-tabs" aria-label="Chọn chế độ ôn tập">
+      <button type="button" aria-pressed={mode === 'scheduled'} onClick={() => open('scheduled')}>Ôn hôm nay</button>
+      <button type="button" aria-pressed={mode === 'practice'} onClick={() => open('practice')}>Luyện thêm</button>
+      <button type="button" aria-pressed={mode === 'deck'} onClick={() => open('deck')}><ListTree size={16} /> Danh sách từ</button>
+    </div>}
+    {mode === 'deck' ? <>
+      <div className="segmented level-tabs-all" aria-label="Lọc theo cấp độ">
+        <button type="button" aria-pressed={levelFilter === 'all'} onClick={() => setLevelFilter('all')}>Tất cả</button>
+        {levels.map(item => <button type="button" key={item} aria-pressed={levelFilter === item} onClick={() => setLevelFilter(item)}>{item}</button>)}
+      </div>
+      <p className="muted">{deckEntries.length} cụm đã học{levelFilter !== 'all' ? ` ở cấp ${levelFilter}` : ''}.</p>
+      {deckEntries.length === 0 ? <section className="card empty-state">
+        <span className="tile-icon rose"><Layers3 size={28} /></span>
+        <h2>Chưa có cụm nào ở đây</h2><p>Học thêm bài để các cụm từ xuất hiện trong danh sách này.</p>
+      </section> : <ol className="topic-list">{deckEntries.map(({ id: rowId, card: rowCard, lesson: rowLesson, chunk: rowChunk }) => {
+        const expanded = expandedId === rowId
+        const mastered = rowCard.reps >= 3
+        return <li className="card topic" key={rowId}>
+          <button type="button" className="topic-entry" aria-expanded={expanded} aria-controls={`deck-${rowId}`} onClick={() => setExpandedId(expanded ? null : rowId)}>
+            <span className="tile-icon blue" aria-hidden="true">{rowChunk[4]}</span>
+            <span className="topic-copy"><strong lang="fr">{rowChunk[0]}</strong><small>{rowChunk[1]} · {rowLesson.level} · {topicFor(rowLesson)[1]}</small></span>
+            <span className="topic-state"><small>{mastered ? 'Đã thuộc' : `Ôn lại ${dateLabel(rowCard.due)}`}</small><ChevronRight size={19} /></span>
+          </button>
+          <div id={`deck-${rowId}`} className="unlock-panel" hidden={!expanded}>
+            <p lang="fr">{rowChunk[2]} · {rowChunk[3]}</p>
+            <p lang="fr">{rowChunk[5]}</p>
+            <p className="muted">{rowChunk[6]}</p>
+            <AudioButton text={rowChunk[0]} />
+          </div>
+        </li>
+      })}</ol>}
+    </> : <>
     {id && card && lesson && chunk ? <>
       <article className="card flashcard" key={id}>
         <span className="eyebrow">{lesson.level} · {topicFor(lesson)[1]}</span>
@@ -97,5 +136,6 @@ export function Review({ data, starterLesson, onGrade, onLesson, onLearn }: {
         {starter.length > 0 && <button className="text-button" onClick={() => open('starter')}>Học thêm {starter.length} cụm</button>}
       </>}
     </section>}
+    </>}
   </main>
 }
