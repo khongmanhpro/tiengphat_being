@@ -18,8 +18,14 @@ export const everyday = [
     sounds: ['Hai âm mũi trong combien', 'Giữ âm đầu tròn môi, âm cuối mở hơn. Để hơi thoát qua mũi và đừng bật thêm “ng”.', 1, ['beau', 'bon']],
     grammar: ['Vì sao Lou đổi cette veste thành elle?', 'Veste là giống cái, nên câu sau có thể dùng elle để nhắc lại. Khi chỉ một món, dùng ce với danh từ giống đực, cette với danh từ giống cái.', [1,2], [['ce pull', 'chiếc áo len này'], ['cette veste', 'chiếc áo khoác này']]],
     fill: ['Combien ___ cette veste ?', ['coûtent', 'coûte', 'coûter'], 1, 'Một chiếc áo là số ít. Với cette veste, động từ là coûte.'],
-    order: ['Xếp câu hỏi xin thử áo.', ['l’essayer', 'Je', 'peux'], 3, 'Dùng Je peux + động từ nguyên mẫu.'],
-    dictate: [2, 'Trente là 30. Khi nói trente euros, chữ t cuối trente nghe liền với euros.'],
+    order: [
+      ['Xếp câu hỏi xin thử áo.', ['l’essayer', 'Je', 'peux'], 3, 'Dùng Je peux + động từ nguyên mẫu.'],
+      ['Xếp câu “Vâng, chiếc áo khoác này giá bao nhiêu?”', ['combien coûte cette veste', 'Oui'], 1, 'Combien coûte + danh từ hỏi giá một món.'],
+    ],
+    dictate: [
+      [2, 'Trente là 30. Khi nói trente euros, chữ t cuối trente nghe liền với euros.'],
+      [4, 'Bien sûr nghĩa là tất nhiên, dùng để đồng ý nhiệt tình.'],
+    ],
     translate: ['Chiếc áo len này giá bao nhiêu?', 'Combien coûte ce pull ?', 'Pull là giống đực nên dùng ce pull.', ['Ce pull coûte combien ?']],
     mission: ['Chỉ vào một món đồ, hỏi giá rồi hỏi xem có thể thử không.', ['Hỏi giá một món cụ thể', 'Xin thử đồ'], 'Bonjour, combien coûte ce pull ? Je peux l’essayer ?'],
     listen: ['Phòng thử đồ ở đâu?', ['Bên trái', 'Bên phải', 'Ở tầng trên'], 1],
@@ -42,8 +48,14 @@ export const everyday = [
     sounds: ['Nhóm /dʁ/ trong droit', 'Nói /d/ rồi chuyển ngay sang âm r ở phía sau miệng. Chữ t cuối droit không đọc ở đây.', 2, ['tu', 'tout']],
     grammar: ['Khi chỉ đường, Lou có nói vous trước allez hoặc tournez không?', 'Khi hướng dẫn trực tiếp, dùng thức mệnh lệnh. Với người lạ, dùng dạng vous và bỏ đại từ vous.', [2,3], [['Allez tout droit.', 'Yêu cầu đi thẳng'], ['Tournez à gauche.', 'Yêu cầu rẽ trái']]],
     fill: ['___ est la gare ?', ['Qui', 'Où', 'Quand'], 1, 'Où hỏi vị trí. Qui hỏi người, quand hỏi thời gian.'],
-    order: ['Xếp câu “Rồi rẽ trái.”', ['à gauche', 'tournez', 'Puis'], 3, 'Puis nghĩa là “rồi”, đặt trước bước tiếp theo.'],
-    dictate: [2, 'Tout droit là cụm “thẳng”. Droit kết thúc bằng t câm.'],
+    order: [
+      ['Xếp câu “Rồi rẽ trái.”', ['à gauche', 'tournez', 'Puis'], 3, 'Puis nghĩa là “rồi”, đặt trước bước tiếp theo.'],
+      ['Xếp câu “Vâng, cho tôi hỏi nhà ga ở đâu ạ?”', ['s’il vous plaît', 'où est la gare', 'Oui'], 1, 'Où est + địa điểm dùng để hỏi vị trí.'],
+    ],
+    dictate: [
+      [2, 'Tout droit là cụm “thẳng”. Droit kết thúc bằng t câm.'],
+      [5, 'À cinq minutes à pied nói khoảng cách tính theo thời gian đi bộ.'],
+    ],
     translate: ['Nhà ga ở đâu, cho tôi hỏi?', 'Où est la gare, s’il vous plaît ?', 'Hỏi nơi chốn bằng Où est + địa điểm.', ['Excusez-moi, où est la gare ?']],
     mission: ['Hỏi đường đến nhà ga. Hỏi thêm xem đi bộ có xa không.', ['Hỏi vị trí nhà ga', 'Hỏi xa hay gần'], 'Bonjour, où est la gare, s’il vous plaît ? C’est loin à pied ?'],
     listen: ['Sau khi đi thẳng, bạn rẽ hướng nào?', ['Bên phải', 'Quay đầu', 'Bên trái'], 2],
