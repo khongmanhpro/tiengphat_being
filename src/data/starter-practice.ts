@@ -144,6 +144,10 @@ export const starterPractice = [
   { id: 'gestion_crise', title: 'Khủng hoảng truyền thông', detail: 'Nêu điều kiện bằng tant que' },
   { id: 'ethique_ia', title: 'Đạo đức AI/công nghệ', detail: 'Nêu nguyên nhân bằng tant + mệnh đề' },
   { id: 'style_journalistique', title: 'Phong cách báo chí', detail: 'Cân bằng bằng sans pour autant' },
+  { id: 'plaidoyer', title: 'Bài biện hộ', detail: 'Nhượng bộ bằng quand bien même, aussi...soit-il' },
+  { id: 'nuance_modale', title: 'Sắc thái devoir/pouvoir/falloir', detail: 'Phân biệt il doit/il a dû/il devrait' },
+  { id: 'synthese_orale', title: 'Tóm tắt & phản biện miệng', detail: 'Đối chiếu tiêu chí bằng si l’on privilégie' },
+  { id: 'adieu_discours', title: 'Phát biểu chia tay/tổng kết', detail: 'Nhấn mạnh bằng ce que...ce n’est pas...mais' },
 ] as const
 
 export const practiceCues: Record<string, Cue[][]> = {
@@ -1742,6 +1746,52 @@ export const practiceCues: Record<string, Cue[][]> = {
     ],
     [
       { goal: 'Cam kết hành động bằng je m’y attelle', patterns: [/\bje m'y attelle dès maintenant quitte à reformuler entièrement l'introduction\b/], hint: 'Je m’y attelle dès maintenant, quitte à reformuler entièrement l’introduction.' },
+    ],
+  ],
+  plaidoyer: [
+    [
+      // Pattern kết thúc bằng "prémédité" (chữ cuối é không thuộc \w) nên \b sau nó không khớp — dùng (?=\s|$).
+      { goal: 'Giải thích chiến lược mở đầu bằng pour écarter d’emblée', patterns: [/\bpour écarter d'emblée l'idée qu'il s'agirait d'un acte prémédité(?=\s|$)/], hint: 'Par le contexte, pour écarter d’emblée l’idée qu’il s’agirait d’un acte prémédité.' },
+    ],
+    [
+      { goal: 'Nhượng bộ bằng quand bien même', patterns: [/\bje reconnaîtrai ce fait quand bien même il ne suffirait pas à établir l'intention\b/], hint: 'Je reconnaîtrai ce fait, quand bien même il ne suffirait pas à établir l’intention.' },
+    ],
+    [
+      // Pattern kết thúc bằng "accusé" (chữ cuối é không thuộc \w) nên \b sau nó không khớp — dùng (?=\s|$).
+      { goal: 'Kết luận bằng aussi minime soit-il', patterns: [/\ble doute aussi minime soit-il doit profiter à l'accusé(?=\s|$)/], hint: 'En rappelant que le doute, aussi minime soit-il, doit profiter à l’accusé.' },
+    ],
+  ],
+  nuance_modale: [
+    [
+      { goal: 'So sánh il doit/il a dû bằng déduction présente', patterns: [/\ble premier exprime une déduction présente\b/], hint: 'Le premier exprime une déduction présente, le second une déduction portant sur un fait passé déjà consommé.' },
+    ],
+    [
+      { goal: 'Nói mức độ chắc chắn bằng il devrait', patterns: [/\bon passe à une simple probabilité bien moins affirmée que il doit\b/], hint: 'Là, on passe à une simple probabilité, bien moins affirmée que « il doit ».' },
+    ],
+    [
+      { goal: 'Giải thích ngoại lệ bằng ce n’est pas tout à fait', patterns: [/\bce n'est pas tout à fait aussi mécanique que ça en a l'air\b/], hint: 'C’est globalement ça, même si ce n’est pas tout à fait aussi mécanique que ça en a l’air.' },
+    ],
+  ],
+  synthese_orale: [
+    [
+      { goal: 'Tóm tắt bằng chacun s’appuyant sur', patterns: [/\bchacun s'appuyant sur des études différentes\b/], hint: 'L’un défend une libéralisation totale, l’autre plaide pour un encadrement strict, chacun s’appuyant sur des études différentes.' },
+    ],
+    [
+      { goal: 'Tránh kết luận tuyệt đối bằng tout dépend des critères', patterns: [/\btout dépend des critères qu'on retient pour juger de la réussite\b/], hint: 'Aucun des deux ne l’emporte totalement ; tout dépend des critères qu’on retient pour juger de la réussite.' },
+    ],
+    [
+      { goal: 'Đối chiếu tiêu chí bằng si l’on privilégie', patterns: [/\bsi l'on privilégie l'emploi le premier semble l'emporter\b/], hint: 'Si l’on privilégie l’emploi, le premier semble l’emporter ; si l’on privilégie l’équité, c’est plutôt le second.' },
+    ],
+  ],
+  adieu_discours: [
+    [
+      { goal: 'Nói còn phân vân bằng celle qui résume le mieux', patterns: [/\bj'hésite encore sur la formule de clôture celle qui résume le mieux ces trois années\b/], hint: 'Presque, j’hésite encore sur la formule de clôture, celle qui résume le mieux ces trois années.' },
+    ],
+    [
+      { goal: 'Nhấn mạnh bằng ce que...ce n’est pas...mais...', patterns: [/\bce que je retiendrai surtout ce n'est pas tel ou tel projet mais la confiance que vous m'avez accordée\b/], hint: 'Quelque chose comme : ce que je retiendrai surtout, ce n’est pas tel ou tel projet, mais la confiance que vous m’avez accordée dès le premier jour.' },
+    ],
+    [
+      { goal: 'Xác nhận sự cân bằng bằng c’est exactement l’équilibre', patterns: [/\bc'est exactement l'équilibre que je cherchais à trouver\b/], hint: 'Tant mieux, c’est exactement l’équilibre que je cherchais à trouver.' },
     ],
   ],
 }

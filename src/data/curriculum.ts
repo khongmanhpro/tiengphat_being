@@ -157,6 +157,10 @@ export const curriculum: Record<Level, { name: string; description: string; topi
     ['gestion_crise', 'Khủng hoảng truyền thông', 'message', 'Nêu điều kiện bằng tant que + indicatif'],
     ['ethique_ia', 'Đạo đức AI/công nghệ', 'briefcase', 'Nêu nguyên nhân bằng tant + mệnh đề'],
     ['style_journalistique', 'Phong cách báo chí', 'message', 'Cân bằng bằng sans pour autant + nguyên mẫu'],
+    ['plaidoyer', 'Bài biện hộ', 'briefcase', 'Nhượng bộ bằng quand bien même, aussi...soit-il'],
+    ['nuance_modale', 'Sắc thái devoir/pouvoir/falloir', 'book', 'Phân biệt il doit/il a dû/il devrait'],
+    ['synthese_orale', 'Tóm tắt & phản biện miệng', 'audio', 'Đối chiếu tiêu chí bằng si l’on privilégie...'],
+    ['adieu_discours', 'Phát biểu chia tay/tổng kết', 'message', 'Nhấn mạnh bằng ce que...ce n’est pas...mais...'],
   ] },
 }
 
