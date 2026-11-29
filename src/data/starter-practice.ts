@@ -1,5 +1,13 @@
 type Cue = { goal: string; patterns: RegExp[]; hint: string }
 
+/**
+ * Cue goals whose `hint` is deliberately a sub-phrase rather than a full sentence, so its
+ * pattern (which expects surrounding context, e.g. a verb phrase) never matches the hint
+ * alone — not a bug, just not checkable the same way as the rest, and not splittable into
+ * a word bank either.
+ */
+export const fragmentHintGoals = new Set(['Nêu ít nhất một món'])
+
 export const starterPractice = [
   { id: 'bonjour', title: 'Tự giới thiệu', detail: 'Nói tên và hỏi thăm' },
   { id: 'cafe', title: 'Gọi một món', detail: 'Gọi đồ uống và xin hóa đơn' },

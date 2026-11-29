@@ -1,11 +1,21 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Check, Mic, RotateCcw, Square } from 'lucide-react'
 import type { Lesson } from '../data'
 import { practiceCues } from '../data/starter-practice'
+import { buildWordBank, isWordBankable } from '../data/word-bank'
 import type { ConversationWork } from '../progress'
 import { normalize, useRecognition } from '../speech'
-import { AudioButton, Bar } from './common'
+import { AudioButton, Bar, WordBank } from './common'
 import { VoiceRecorder } from './VoiceRecorder'
+
+function CueWordBank({ hint, onInsert }: { hint: string; onInsert: (text: string) => void }) {
+  const words = useMemo(() => buildWordBank(hint), [hint])
+  const [tokens, setTokens] = useState<number[]>([])
+  return <div className="guided-word-bank">
+    <WordBank words={words} tokens={tokens} onChange={setTokens} />
+    {tokens.length > 0 && <button type="button" className="text-button" onClick={() => { onInsert(tokens.map(index => words[index]).join(' ')); setTokens([]) }}>Chèn vào câu trả lời</button>}
+  </div>
+}
 
 export function GuidedConversation({ lesson, work, onWork }: { lesson: Lesson; work?: ConversationWork; onWork: (work: ConversationWork) => void }) {
   const { turn, draft } = work ?? { turn: 0, draft: '' }
@@ -54,7 +64,10 @@ export function GuidedConversation({ lesson, work, onWork }: { lesson: Lesson; w
       {cues.length > 0 && <button className="text-button" aria-expanded={showHint} onClick={() => setShowHint(!showHint)}>{showHint ? 'Ẩn gợi ý' : 'Gợi ý cụm câu'}</button>}
       <button className="button primary" disabled={(!draft.trim() && !spoke) || voiceActive} onClick={() => setCompared(true)}>Đối chiếu câu đáp</button>
     </div>
-    {showHint && <div className="mission-compare">{cues.map(cue => <div key={cue.goal}><strong>{cue.goal}</strong><p lang="fr">{cue.hint}</p></div>)}</div>}
+    {showHint && <div className="mission-compare">{cues.map(cue => <div key={cue.goal}>
+      <strong>{cue.goal}</strong>
+      {isWordBankable(cue) ? <CueWordBank key={cue.hint} hint={cue.hint} onInsert={text => edit(draft.trim() ? `${draft.trim()} ${text}` : text)} /> : <p lang="fr">{cue.hint}</p>}
+    </div>)}</div>}
     {microphone.error && <p className="notice" role="status">{microphone.error}</p>}
     {compared && <>
       {feedback.length > 0 && <div className="mission-compare" role="region" aria-label="Mục tiêu câu trả lời">

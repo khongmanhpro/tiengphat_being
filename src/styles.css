@@ -441,6 +441,7 @@ textarea.input { resize: vertical; }
 .mission-hints { display: grid; gap: .4rem; margin-top: .7rem; font-size: .9rem; }
 .mission-compare { display: grid; gap: .55rem; margin: .72rem 0 .3rem; }
 .mission-compare > div, .guided-partner { padding: .65rem .74rem; border: 1px solid var(--line); background: var(--surface-soft); border-radius: 11px; overflow-wrap: anywhere; }
+.guided-word-bank { display: grid; gap: .4rem; margin-top: .4rem; }
 .mission-compare p { white-space: pre-wrap; margin: .25rem 0; }
 .mission-compare ul { list-style: disc; margin-left: 1.1rem; color: var(--sub); }
 .finish-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: .38rem; width: min(100%,430px); padding: .4rem 0; }

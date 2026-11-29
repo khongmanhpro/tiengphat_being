@@ -4,7 +4,7 @@ import type { Lesson } from '../data'
 import type { Outcome } from '../progress'
 import { canSpeak, normalize, speak } from '../speech'
 import type { Rate } from '../speech'
-import { AudioButton } from './common'
+import { AudioButton, WordBank } from './common'
 
 type ExerciseProps = (
   | { type: 'fill'; exercise: Lesson['exercises']['fill'] }
@@ -65,10 +65,7 @@ export function Exercise(props: ExerciseProps) {
     </div>}
     {props.type === 'dictate' && audioFailed && <div className="dictation-tools"><p className="notice">Bạn có thể đọc câu và nhớ cách viết.</p><button type="button" className="button secondary" onClick={reveal}>Xem câu để luyện đọc</button></div>}
     {props.type === 'fill' && <div className="token-row">{props.exercise.options.map(option => <button type="button" key={option} className={`token ${input === option ? 'selected' : ''}`} onClick={() => { setInput(option); check(option) }} lang="fr">{option}</button>)}</div>}
-    {props.type === 'order' && <>
-      <div className="token-tray" aria-label="Câu đã sắp xếp">{tokens.length ? tokens.map(index => <button type="button" className="token selected" key={index} lang="fr" onClick={() => { setTokens(tokens.filter(value => value !== index)); setFeedback(undefined) }}>{props.exercise.words[index]}</button>) : <span>Chạm vào các cụm bên dưới theo thứ tự.</span>}</div>
-      <div className="token-row">{props.exercise.words.map((word, index) => <button type="button" key={index} className="token" lang="fr" disabled={tokens.includes(index)} onClick={() => { setTokens([...tokens, index]); setFeedback(undefined) }}>{word}</button>)}</div>
-    </>}
+    {props.type === 'order' && <WordBank words={props.exercise.words} tokens={tokens} onChange={next => { setTokens(next); setFeedback(undefined) }} />}
     {isText && <input className="input" value={textInput} onChange={event => edit(event.target.value)} placeholder="Nhập câu tiếng Pháp" aria-label="Câu trả lời bằng tiếng Pháp" lang="fr" />}
     {!isChoice && (!audioFailed || props.type !== 'dictate') && <div className="token-row"><button className="button primary" disabled={!ready}>Kiểm tra</button>
       {!attempted && !hint && <button type="button" className="text-button" onClick={() => setHint(true)}><Lightbulb size={16} /> Gợi ý</button>}

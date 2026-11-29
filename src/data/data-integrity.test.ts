@@ -7,19 +7,12 @@ import { curriculum, lessonsById, lessons, lessonsAt, levels } from './index'
 import { conjugations } from './conjugation'
 import { phonemeRules, phonologyByLesson } from './phonology'
 import { questions as placementQuestions } from './placement'
-import { practiceCues, starterPractice } from './starter-practice'
+import { fragmentHintGoals, practiceCues, starterPractice } from './starter-practice'
 import { normalize } from '../speech'
 import voiceSamples from './voice-samples.json'
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const ipaPattern = /^\/.+\/$/
-
-/**
- * Cue goals whose `hint` is deliberately a sub-phrase rather than a full sentence, so its
- * pattern (which expects surrounding context, e.g. a verb phrase) never matches the hint
- * alone — not a bug, just not checkable the same way as the rest.
- */
-const fragmentHintGoals = new Set(['Nêu ít nhất một món'])
 
 describe('lesson content', () => {
   for (const lesson of lessons) {
