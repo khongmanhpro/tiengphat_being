@@ -22,7 +22,7 @@ export function Dashboard({ data, onLesson, onRoadmap, onReview, onTutor, onPlac
 
   return <main className="page dashboard">
     <header className="welcome">
-      <div><h1>Bonjour, {data.name || 'bạn'}! <span className="wave" aria-hidden="true">👋</span></h1><p>{due ? `Hôm nay bạn có ${due} cụm cần ôn. Dành vài phút nhắc lại trước khi học bài mới.` : data.completed.length ? 'Tiếp tục bài đang học hoặc thử nói trong một tình huống mới.' : 'Bắt đầu bằng một cuộc trò chuyện ngắn, rồi tập tự nói bằng tiếng Pháp.'}</p></div>
+      <div><h1>Bonjour, {data.name || 'bạn'}! <span className="wave" aria-hidden="true">👋</span></h1><p>{due ? `Hôm nay bạn có ${due} thẻ cần ôn. Dành vài phút nhắc lại trước khi học bài mới.` : data.completed.length ? 'Tiếp tục bài đang học hoặc thử nói trong một tình huống mới.' : 'Bắt đầu bằng một cuộc trò chuyện ngắn, rồi tập tự nói bằng tiếng Pháp.'}</p></div>
       <div className="quick-stats"><span className="stat-pill warm"><Flame size={19} /><strong>{days}</strong> ngày liên tiếp</span><span className="stat-pill cool"><Zap size={18} /><strong>{data.xp}</strong> XP</span></div>
     </header>
 
@@ -33,7 +33,7 @@ export function Dashboard({ data, onLesson, onRoadmap, onReview, onTutor, onPlac
           <h2 id="hero-title">{title}</h2>
           <p>{resumeStep && !currentDone ? `Bạn đang ở phần ${resumeStep + 1}/5 · ${stages[resumeStep]}.` : `${topicFor(current)[3]}.`}</p>
           <div className="hero-actions"><button className="button hero-button" onClick={() => onLesson(current)}><Play size={17} fill="currentColor" />{currentDone ? 'Ôn lại bài' : started ? 'Học tiếp' : 'Bắt đầu học'}</button><span className="hero-time"><Clock3 size={17} />{current.minutes} phút</span></div>
-          {due > 0 && <button className="hero-review" onClick={onReview}><Layers3 size={17} /> Ôn {due} cụm đến hạn</button>}
+          {due > 0 && <button className="hero-review" onClick={onReview}><Layers3 size={17} /> Ôn {due} thẻ đến hạn</button>}
         </div>
       </section>
 

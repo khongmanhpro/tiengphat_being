@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { lessonsById } from './data'
 import {
-  activity, addLessonCards, dayKey, finishLesson, initial, missingPrerequisites,
+  activity, addGrammarCard, addLessonCards, dayKey, finishLesson, initial, missingPrerequisites,
   nextLesson, offsetDay, reviewCard, streak, unlocked,
 } from './progress'
 import type { Progress } from './progress'
@@ -56,17 +56,39 @@ describe('reviewCard', () => {
 })
 
 describe('finishLesson', () => {
-  it('marks the lesson complete, seeds its cards, and awards XP', () => {
+  it('marks the lesson complete, seeds its vocab and grammar cards, and awards XP', () => {
     const finished = finishLesson(initial, bonjour)
     expect(finished.completed).toContain('bonjour')
     expect(finished.xp).toBe(initial.xp + 50)
     for (const index of bonjour.chunks.keys()) expect(finished.cards[`bonjour:${index}`]).toBeDefined()
+    expect(finished.cards['bonjour:grammar']).toMatchObject({ lessonId: 'bonjour', chunk: -1, reps: 0 })
   })
 
   it('is idempotent on repeat completion', () => {
     const finished = finishLesson(initial, bonjour)
     const again = finishLesson(finished, bonjour)
     expect(again).toBe(finished)
+  })
+})
+
+describe('addGrammarCard', () => {
+  it('adds a sentinel card (chunk: -1) that never collides with a real vocab chunk id', () => {
+    const seeded = addGrammarCard(initial, bonjour)
+    expect(seeded.cards['bonjour:grammar']).toMatchObject({ lessonId: 'bonjour', chunk: -1, due: dayKey(), reps: 0 })
+    expect(Object.keys(seeded.cards)).not.toEqual(expect.arrayContaining([`bonjour:${-1}`]))
+  })
+
+  it('is a no-op if the grammar card already exists', () => {
+    const seeded = addGrammarCard(initial, bonjour)
+    const again = addGrammarCard(seeded, bonjour)
+    expect(again).toBe(seeded)
+  })
+
+  it('is reviewable through the normal SM-2 schedule, same as a vocab card', () => {
+    const seeded = addGrammarCard(initial, bonjour)
+    const reviewed = reviewCard(seeded, 'bonjour:grammar', 5)
+    expect(reviewed.cards['bonjour:grammar'].reps).toBe(1)
+    expect(reviewed.cards['bonjour:grammar'].due).toBe(offsetDay(1))
   })
 })
 

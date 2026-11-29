@@ -102,7 +102,7 @@ export function Placement({ onBack, onApply }: { onBack: () => void; onApply: (l
 
 export function Profile({ data, onName, onGoal, onDark, onPlacement }: { data: Progress; onName: (name: string) => void; onGoal: (goal: number) => void; onDark: () => void; onPlacement: () => void }) {
   const studied = Math.floor(Object.values(data.days).reduce((value, day) => value + day.seconds, 0) / 60)
-  const mastered = Object.values(data.cards).filter(card => card.reps >= 3).length
+  const mastered = Object.values(data.cards).filter(card => card.chunk !== -1 && card.reps >= 3).length
   const stats = [
     [Zap, 'XP tích lũy', data.xp, 'blue'],
     [Flame, 'Ngày liên tiếp', streak(data), 'amber'],

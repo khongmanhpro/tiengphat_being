@@ -169,9 +169,21 @@ export function addLessonCards(data: Progress, lesson: Lesson, indices: Iterable
   return { ...data, cards }
 }
 
+/**
+ * A grammar card reuses the vocab `Card` shape with `chunk: -1` as a sentinel — this id never
+ * collides with a real chunk index (those start at 0) and needs no new field on `Card`. Readers
+ * that resolve a card's content (e.g. `Review.tsx`) must check `chunk === -1` and look up
+ * `languageLabs[lessonId]` instead of `lesson.chunks[chunk]`.
+ */
+export function addGrammarCard(data: Progress, lesson: Lesson): Progress {
+  const id = `${lesson.id}:grammar`
+  if (data.cards[id]) return data
+  return { ...data, cards: { ...data.cards, [id]: { lessonId: lesson.id, chunk: -1, due: dayKey(), ease: 2.5, interval: 0, reps: 0 } } }
+}
+
 export function finishLesson(data: Progress, lesson: Lesson) {
   if (data.completed.includes(lesson.id)) return data
-  const updated = addLessonCards(data, lesson)
+  const updated = addGrammarCard(addLessonCards(data, lesson), lesson)
   return activity({ ...updated, completed: [...data.completed, lesson.id], steps: { ...data.steps, [lesson.id]: 0 } }, 0, 50)
 }
 

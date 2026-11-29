@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { BookOpen, CalendarDays, Check, ChevronRight, Layers3, ListTree } from 'lucide-react'
 import { lessonsById, levels, topicFor } from '../data'
 import type { Lesson, Level } from '../data'
+import { languageLabs } from '../data/language-lab'
 import { dueCards } from '../progress'
 import type { Card, Progress } from '../progress'
 import { normalize } from '../speech'
@@ -30,6 +31,7 @@ export function Review({ data, starterLesson, onGrade, onLesson, onLearn }: {
   const [recall, setRecall] = useState('')
   const [levelFilter, setLevelFilter] = useState<Level | 'all'>('all')
   const [expandedId, setExpandedId] = useState<string | null>(null)
+  const [pickedOption, setPickedOption] = useState<number>()
   const stored = Object.entries(data.cards).sort(([, first], [, second]) => first.due.localeCompare(second.due))
   const due = dueCards(data)
   const deckEntries = stored.flatMap(([entryId, entryCard]) => {
@@ -47,18 +49,22 @@ export function Review({ data, starterLesson, onGrade, onLesson, onLearn }: {
   const entry = queue.find(([id]) => !seen.includes(id))
   const [id, card] = entry ?? []
   const lesson = card ? lessonsById[card.lessonId] : undefined
-  const chunk = card && lesson?.chunks[card.chunk]
+  const chunk = card && card.chunk >= 0 && lesson?.chunks[card.chunk]
+  const grammarItem = card?.chunk === -1 ? languageLabs[card.lessonId] : undefined
+  const optionOrder = useMemo<[0, 1] | [1, 0]>(() => Math.random() < 0.5 ? [0, 1] : [1, 0], [id])
 
   function open(next: ReviewMode) {
     setMode(next)
     setSeen([])
     setRevealed(null)
     setRecall('')
+    setPickedOption(undefined)
   }
   function advance(id: string) {
     setSeen(previous => [...previous, id])
     setRevealed(null)
     setRecall('')
+    setPickedOption(undefined)
   }
 
   const nextReview = stored[0]?.[1].due
@@ -97,21 +103,32 @@ export function Review({ data, starterLesson, onGrade, onLesson, onLearn }: {
         </li>
       })}</ol>}
     </> : <>
-    {id && card && lesson && chunk ? <>
+    {id && card && lesson && (chunk || grammarItem) ? <>
       <article className="card flashcard" key={id}>
-        <span className="eyebrow">{lesson.level} · {topicFor(lesson)[1]}</span>
-        <span className="flash-emoji" aria-hidden="true">{chunk[4]}</span>
-        {mode === 'starter' ? <>
-          <h2 lang="fr">{chunk[0]}</h2><p>{chunk[1]}</p>
-          <div className="flash-answer"><p>{chunk[2]} · {chunk[3]}</p><p lang="fr">{chunk[5]}</p><p className="muted">{chunk[6]}</p><AudioButton text={chunk[0]} /></div>
-          <button className="button primary" onClick={() => { onLearn(card.chunk); advance(id) }}><Check size={17} /> Đã học, lưu thẻ</button>
-        </> : <>
-          <h2>{chunk[1]}</h2>
-          {revealed === id ? <div className="flash-answer"><h3 lang="fr">{chunk[0]}</h3>
-            {recall.trim() && <p className={`feedback ${recalled ? 'good' : ''}`}>{recalled ? 'Bạn nhớ đúng cụm này.' : 'Đối chiếu cách viết với cụm mẫu.'} <span lang="fr">{recall}</span></p>}
-            <p>{chunk[2]} · {chunk[3]}</p><p lang="fr">{chunk[5]}</p><p className="muted">{chunk[6]}</p><AudioButton text={chunk[0]} /></div>
-            : <form className="flash-recall" onSubmit={event => { event.preventDefault(); setRevealed(id) }}><label className="field"><span>Thử viết bằng tiếng Pháp</span><input className="input" lang="fr" value={recall} maxLength={250} onChange={event => setRecall(event.target.value)} placeholder="Nhập cụm bạn nhớ…" /></label><button className="button primary">{recall.trim() ? 'Đối chiếu' : 'Lật thẻ'}</button></form>}
+        {grammarItem ? <>
+          <span className="eyebrow">{lesson.level} · {topicFor(lesson)[1]} · Ngữ pháp</span>
+          <h2>{grammarItem.transfer}</h2>
+          <div className="quiz-options">{optionOrder.map(optIndex => <button type="button" key={optIndex} className={`quiz-option ${pickedOption === optIndex ? 'selected' : ''}`} aria-pressed={pickedOption === optIndex} onClick={() => { setPickedOption(optIndex); setRevealed(id) }} lang="fr">{grammarItem.options[optIndex]}</button>)}</div>
+          {revealed === id && pickedOption !== undefined && <div className="flash-answer">
+            <p className={`feedback ${pickedOption === grammarItem.answer ? 'good' : 'retry'}`}>{pickedOption === grammarItem.answer ? 'Đúng theo tình huống. ' : 'Chưa đúng. '}{grammarItem.feedback}</p>
+            <p lang="fr">{grammarItem.model}</p><p lang="fr">{grammarItem.compare}</p><p className="muted">{grammarItem.rule}</p>
+          </div>}
           {mode === 'practice' && revealed === id && <button className="button primary" onClick={() => advance(id)}>Thẻ tiếp theo</button>}
+        </> : chunk && <>
+          <span className="eyebrow">{lesson.level} · {topicFor(lesson)[1]}</span>
+          <span className="flash-emoji" aria-hidden="true">{chunk[4]}</span>
+          {mode === 'starter' ? <>
+            <h2 lang="fr">{chunk[0]}</h2><p>{chunk[1]}</p>
+            <div className="flash-answer"><p>{chunk[2]} · {chunk[3]}</p><p lang="fr">{chunk[5]}</p><p className="muted">{chunk[6]}</p><AudioButton text={chunk[0]} /></div>
+            <button className="button primary" onClick={() => { onLearn(card.chunk); advance(id) }}><Check size={17} /> Đã học, lưu thẻ</button>
+          </> : <>
+            <h2>{chunk[1]}</h2>
+            {revealed === id ? <div className="flash-answer"><h3 lang="fr">{chunk[0]}</h3>
+              {recall.trim() && <p className={`feedback ${recalled ? 'good' : ''}`}>{recalled ? 'Bạn nhớ đúng cụm này.' : 'Đối chiếu cách viết với cụm mẫu.'} <span lang="fr">{recall}</span></p>}
+              <p>{chunk[2]} · {chunk[3]}</p><p lang="fr">{chunk[5]}</p><p className="muted">{chunk[6]}</p><AudioButton text={chunk[0]} /></div>
+              : <form className="flash-recall" onSubmit={event => { event.preventDefault(); setRevealed(id) }}><label className="field"><span>Thử viết bằng tiếng Pháp</span><input className="input" lang="fr" value={recall} maxLength={250} onChange={event => setRecall(event.target.value)} placeholder="Nhập cụm bạn nhớ…" /></label><button className="button primary">{recall.trim() ? 'Đối chiếu' : 'Lật thẻ'}</button></form>}
+            {mode === 'practice' && revealed === id && <button className="button primary" onClick={() => advance(id)}>Thẻ tiếp theo</button>}
+          </>}
         </>}
       </article>
       {mode === 'scheduled' && revealed === id && <div className="grades">{grades.map(([quality, label, description]) => <button className="button secondary" key={quality} onClick={() => { onGrade(id, quality); advance(id) }}><strong>{label}</strong><small>{description}</small></button>)}</div>}
