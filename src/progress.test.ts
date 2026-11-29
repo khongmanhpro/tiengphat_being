@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lessonsAt, lessonsById } from './data'
+import { lessonsById } from './data'
 import {
   activity, addLessonCards, dayKey, finishLesson, initial, missingPrerequisites,
   nextLesson, offsetDay, reviewCard, streak, unlocked,
@@ -71,19 +71,13 @@ describe('finishLesson', () => {
 })
 
 describe('missingPrerequisites / unlocked', () => {
-  it('requires earlier lessons in the same level to be completed first', () => {
-    expect(missingPrerequisites(initial, heure).map(lesson => lesson.id)).toEqual(['bonjour', 'sons'])
-    expect(unlocked(initial, heure)).toBe(false)
+  it('leaves every lesson unlocked regardless of progress (locking is disabled)', () => {
+    expect(missingPrerequisites(initial, heure)).toEqual([])
+    expect(unlocked(initial, heure)).toBe(true)
+    expect(unlocked(initial, hotel)).toBe(true)
 
     const progressed: Progress = { ...initial, completed: ['bonjour', 'sons'] }
-    expect(missingPrerequisites(progressed, heure)).toEqual([])
     expect(unlocked(progressed, heure)).toBe(true)
-  })
-
-  it('requires the whole previous level before unlocking the next one', () => {
-    expect(unlocked(initial, hotel)).toBe(false)
-    const a1Done: Progress = { ...initial, completed: lessonsAt('A1').map(lesson => lesson.id) }
-    expect(unlocked(a1Done, hotel)).toBe(true)
   })
 
   it('a lesson already completed has no missing prerequisites', () => {

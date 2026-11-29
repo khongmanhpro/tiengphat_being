@@ -189,14 +189,9 @@ export function reviewCard(data: Progress, id: string, quality: 2 | 4 | 5): Prog
 export const dueCards = (data: Progress) => Object.entries(data.cards).filter(([, card]) => card.due <= dayKey()).sort((a, b) => a[1].due.localeCompare(b[1].due))
 export const levelDone = (data: Progress, level: Level) => lessonsAt(level).every(lesson => data.completed.includes(lesson.id))
 
-export function missingPrerequisites(data: Progress, lesson: Lesson): Lesson[] {
-  if (data.completed.includes(lesson.id)) return []
-  const start = Math.max(levels.indexOf(data.start), data.legacyUnlockedThrough ? levels.indexOf(data.legacyUnlockedThrough) : -1)
-  const current = levels.indexOf(lesson.level)
-  const earlierLevels = current > start ? levels.slice(start, current).flatMap(lessonsAt) : []
-  const sequence = lessonsAt(lesson.level)
-  const earlierLessons = sequence.slice(0, sequence.indexOf(lesson))
-  return [...earlierLevels, ...earlierLessons].filter(item => !data.completed.includes(item.id))
+/** Prerequisite locking is disabled: every lesson is always unlocked, regardless of progress. */
+export function missingPrerequisites(_data: Progress, _lesson: Lesson): Lesson[] {
+  return []
 }
 
 export function unlocked(data: Progress, lesson: Lesson) {
