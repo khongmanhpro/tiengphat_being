@@ -27,7 +27,14 @@ describe('lesson content', () => {
       })
 
       it('has non-empty feedback on every exercise', () => {
-        for (const exercise of Object.values(lesson.exercises)) expect(exercise.feedback.trim()).not.toBe('')
+        for (const value of Object.values(lesson.exercises)) {
+          for (const exercise of Array.isArray(value) ? value : [value]) expect(exercise.feedback.trim()).not.toBe('')
+        }
+      })
+
+      it('has at least one order and one dictate exercise', () => {
+        expect(lesson.exercises.order.length).toBeGreaterThan(0)
+        expect(lesson.exercises.dictate.length).toBeGreaterThan(0)
       })
 
       it('gives every chunk a non-empty IPA transcription', () => {

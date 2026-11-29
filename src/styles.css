@@ -64,6 +64,7 @@ h2 { font-size: 1.3rem; font-weight: 735; line-height: 1.25; }
 h3 { font-size: 1.035rem; font-weight: 700; line-height: 1.42; }
 p { line-height: 1.6; }
 .muted { color: var(--sub); }
+.exercise-bonus-label { margin: 1rem 0 -.3rem; font-size: .83rem; font-weight: 720; }
 .skip-link { position: fixed; z-index: 30; left: 1rem; top: -8rem; padding: .7rem 1rem; background: var(--surface); color: var(--blue); border-radius: .5rem; }
 .skip-link:focus { top: .6rem; }
 

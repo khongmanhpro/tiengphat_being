@@ -8,8 +8,8 @@ import { AudioButton, WordBank } from './common'
 
 type ExerciseProps = (
   | { type: 'fill'; exercise: Lesson['exercises']['fill'] }
-  | { type: 'order'; exercise: Lesson['exercises']['order'] }
-  | { type: 'dictate'; exercise: Lesson['exercises']['dictate']; rate: Rate }
+  | { type: 'order'; exercise: Lesson['exercises']['order'][number] }
+  | { type: 'dictate'; exercise: Lesson['exercises']['dictate'][number]; rate: Rate }
   | { type: 'translate'; exercise: Lesson['exercises']['translate']; draft?: string; onDraft?: (value: string) => void }
 ) & { onPass: (outcome: Outcome) => void; previous?: Outcome }
 

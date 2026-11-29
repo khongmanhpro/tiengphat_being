@@ -28,8 +28,8 @@ export const a1: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'Bonjour ! Je ___ Linh.', options: ['m’appelle', 't’appelles', 's’appelle'], answer: 'm’appelle', feedback: 'Với je, dùng m’appelle. Ví dụ: Je m’appelle Linh.' },
-      order: { prompt: 'Xếp câu hỏi “Bạn khỏe không?”', words: ['va', 'ça', 'Comment'], answer: 'Comment ça va ?', feedback: 'Trong cụm này, Comment đứng trước ça va. Ví dụ: Comment ça va ?' },
-      dictate: { answer: 'Ça va bien, merci.', feedback: 'Ça va bien là “mình khỏe”. Dấu móc dưới ç giữ âm /s/ trước a.' },
+      order: [{ prompt: 'Xếp câu hỏi “Bạn khỏe không?”', words: ['va', 'ça', 'Comment'], answer: 'Comment ça va ?', feedback: 'Trong cụm này, Comment đứng trước ça va. Ví dụ: Comment ça va ?' }],
+      dictate: [{ answer: 'Ça va bien, merci.', feedback: 'Ça va bien là “mình khỏe”. Dấu móc dưới ç giữ âm /s/ trước a.' }],
       translate: { prompt: 'Chào bạn! Mình tên là Linh.', answer: 'Bonjour ! Je m’appelle Linh.', variants: ['Bonjour ! Je suis Linh.', 'Salut ! Je suis Linh.', 'Salut ! Je m’appelle Linh.', 'Bonjour ! Moi, c’est Linh.', 'Salut ! Moi, c’est Linh.'], feedback: 'Bonjour là lời chào. Je m’appelle theo sau bởi tên của bạn.' },
     },
     mission: { prompt: 'Bạn vừa gặp bạn cùng lớp mới. Hãy chào, giới thiệu tên rồi hỏi thăm họ.', criteria: ['Có lời chào', 'Có tên của bạn', 'Có một câu hỏi thăm'], sample: 'Bonjour ! Je m’appelle Linh. Comment ça va ?' },
@@ -60,8 +60,8 @@ export const a1: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'Vous pouvez ___ votre prénom ?', options: ['épelé', 'épeler', 'épelez'], answer: 'épeler', feedback: 'Sau pouvez dùng động từ nguyên mẫu: Vous pouvez épeler ?' },
-      order: { prompt: 'Xếp câu “Tên đó viết là L, I, N, H.”', words: ['L, I, N, H', 's’écrit', 'Ça'], answer: 'Ça s’écrit L, I, N, H.', feedback: 'Bắt đầu bằng Ça s’écrit rồi đọc từng chữ cái trong tên.' },
-      dictate: { answer: 'Vous pouvez répéter ?', feedback: 'Pouvez là dạng chia của pouvoir đi với vous. Répéter có hai dấu é.' },
+      order: [{ prompt: 'Xếp câu “Tên đó viết là L, I, N, H.”', words: ['L, I, N, H', 's’écrit', 'Ça'], answer: 'Ça s’écrit L, I, N, H.', feedback: 'Bắt đầu bằng Ça s’écrit rồi đọc từng chữ cái trong tên.' }],
+      dictate: [{ answer: 'Vous pouvez répéter ?', feedback: 'Pouvez là dạng chia của pouvoir đi với vous. Répéter có hai dấu é.' }],
       translate: { prompt: 'Bạn có thể đánh vần tên của mình không?', answer: 'Vous pouvez épeler votre prénom ?', variants: ['Pouvez-vous épeler votre prénom ?', 'Est-ce que vous pouvez épeler votre prénom ?'], feedback: 'Votre prénom là tên riêng của bạn, còn épeler nghĩa là đánh vần.' },
     },
     mission: { prompt: 'Hãy nói tên và đánh vần tên của bạn cho lễ tân.', criteria: ['Giới thiệu tên', 'Dùng Ça s’écrit', 'Đọc từng chữ cái'], sample: 'Bonjour ! Je m’appelle Linh. Ça s’écrit L, I, N, H.' },
@@ -93,8 +93,8 @@ export const a1: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'On se voit ___ neuf heures.', options: ['le', 'à', 'en'], answer: 'à', feedback: 'Hẹn vào một giờ cụ thể dùng à. Ví dụ: à neuf heures.' },
-      order: { prompt: 'Xếp câu “Thứ Hai mình gặp nhau nhé?”', words: ['lundi', 'voit', 'On', 'se'], answer: 'On se voit lundi ?', feedback: 'On se voit là một cụm. Đặt lundi ở cuối để nói ngày hẹn.' },
-      dictate: { answer: 'C’est le douze mai.', feedback: 'Douze là số 12. Tên tháng mai viết thường.' },
+      order: [{ prompt: 'Xếp câu “Thứ Hai mình gặp nhau nhé?”', words: ['lundi', 'voit', 'On', 'se'], answer: 'On se voit lundi ?', feedback: 'On se voit là một cụm. Đặt lundi ở cuối để nói ngày hẹn.' }],
+      dictate: [{ answer: 'C’est le douze mai.', feedback: 'Douze là số 12. Tên tháng mai viết thường.' }],
       translate: { prompt: 'Mình gặp nhau lúc chín giờ.', answer: 'On se voit à neuf heures.', variants: ['Nous nous voyons à neuf heures.', 'On se voit à 9 heures.'], feedback: 'Dùng On se voit để hẹn gặp, rồi thêm à neuf heures.' },
     },
     mission: { prompt: 'Hãy đề xuất một ngày và một giờ để gặp bạn ở thư viện.', criteria: ['Nêu thứ hoặc ngày', 'Có giờ hẹn', 'Dùng một cụm đã học'], sample: 'On se voit lundi à neuf heures, devant la bibliothèque ?' },
@@ -126,8 +126,8 @@ export const a1: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'Je ___ un café, s’il vous plaît.', options: ['suis', 'voudrais', 'ai'], answer: 'voudrais', feedback: 'Je voudrais theo sau bởi món bạn muốn gọi.' },
-      order: { prompt: 'Xếp câu “Một bánh sừng bò mang đi.”', words: ['à emporter', 'croissant', 'Un'], answer: 'Un croissant à emporter.', feedback: 'Nói món trước rồi thêm à emporter để nói mang đi.' },
-      dictate: { answer: 'Sur place, merci.', feedback: 'Sur place nghĩa là tại chỗ. Từ sur có âm /y/.' },
+      order: [{ prompt: 'Xếp câu “Một bánh sừng bò mang đi.”', words: ['à emporter', 'croissant', 'Un'], answer: 'Un croissant à emporter.', feedback: 'Nói món trước rồi thêm à emporter để nói mang đi.' }],
+      dictate: [{ answer: 'Sur place, merci.', feedback: 'Sur place nghĩa là tại chỗ. Từ sur có âm /y/.' }],
       translate: { prompt: 'Cho tôi xin hóa đơn.', answer: 'L’addition, s’il vous plaît.', variants: ['Je voudrais l’addition, s’il vous plaît.', 'Puis-je avoir l’addition, s’il vous plaît ?'], feedback: 'Dùng l’ trước addition vì addition bắt đầu bằng nguyên âm.' },
     },
     mission: { prompt: 'Gọi một bữa sáng gồm đồ uống và đồ ăn. Nói bạn sẽ dùng tại chỗ hay mang đi.', criteria: ['Có hai món', 'Dùng Je voudrais', 'Nói rõ dùng tại chỗ hay mang đi'], sample: 'Je voudrais un thé et un croissant, à emporter, s’il vous plaît.' },

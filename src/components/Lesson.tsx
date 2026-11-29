@@ -141,7 +141,10 @@ ${inserted}` : inserted)
         <div className="chunks">
           {lesson.chunks.map(([fr, vi, ipa, read, emoji, example, exampleVi]) => <article className="chunk-card" key={fr}><div className="chunk-head"><span className="chunk-emoji" aria-hidden="true">{emoji}</span><div><h3 lang="fr">{fr}</h3><p>{vi}</p></div><AudioButton text={fr.replace('…', '')} rate={rate} compact label={`Nghe ${fr}`} /></div><p className="phonetic">{ipa} · Gần đúng: {read}</p><p lang="fr">{example}</p><p className="muted">{exampleVi}</p></article>)}
         </div>
-        <Exercise key="order" type="order" exercise={lesson.exercises.order} previous={checks.order} onPass={outcome => onCheckpoint('order', outcome)} />
+        {lesson.exercises.order.map((exercise, index) => <div key={index}>
+          {index > 0 && <p className="exercise-bonus-label muted">Luyện thêm (không bắt buộc)</p>}
+          <Exercise type="order" exercise={exercise} previous={checks.order} onPass={outcome => onCheckpoint('order', outcome)} />
+        </div>)}
       </>}
       {step === 2 && <>
         <div className="tip"><Lightbulb size={20} /><div><h3>{lesson.pronunciation.title}</h3><p>{lesson.pronunciation.tip}</p></div></div>
@@ -155,7 +158,10 @@ ${inserted}` : inserted)
         {result && <div className="speech-result" role="status"><strong>{result.score}% khớp với câu mẫu</strong><div className="token-row" lang="fr">{result.words.map(({ word, correct }, index) => <span key={index} className={`word ${correct ? 'good' : 'retry'}`} aria-label={`${word}: ${correct ? 'khớp' : 'chưa khớp'}`}>{word}</span>)}</div><p>Trình duyệt nghe được: <span lang="fr">{result.transcript}</span></p><p className="muted">Điểm ước tính dựa trên từ được nhận diện.</p></div>}
         {!microphone.recording && <VoiceRecorder onActive={setVoiceActive} />}
         </div>
-        <Exercise key="dictate" type="dictate" exercise={lesson.exercises.dictate} rate={rate} previous={checks.dictate} onPass={outcome => onCheckpoint('dictate', outcome)} />
+        {lesson.exercises.dictate.map((exercise, index) => <div key={index}>
+          {index > 0 && <p className="exercise-bonus-label muted">Luyện thêm (không bắt buộc)</p>}
+          <Exercise type="dictate" exercise={exercise} rate={rate} previous={checks.dictate} onPass={outcome => onCheckpoint('dictate', outcome)} />
+        </div>)}
       </>}
       {step === 3 && <>
         <div className="examples">{lesson.grammar.examples.map(([fr, vi]) => <div key={fr}><p lang="fr">{fr}</p><p className="muted">{vi}</p></div>)}</div>

@@ -181,8 +181,10 @@ export type Lesson = {
   grammar: { examples: [string, string][]; question: string; rule: string; rows: [string, string][] }
   exercises: {
     fill: { prompt: string; options: string[]; answer: string; feedback: string }
-    order: { prompt: string; words: string[]; answer: string; feedback: string }
-    dictate: { answer: string; feedback: string }
+    /** One or more — items after the first are bonus practice, not required to advance (see Lesson.tsx). */
+    order: { prompt: string; words: string[]; answer: string; feedback: string }[]
+    /** One or more — items after the first are bonus practice, not required to advance (see Lesson.tsx). */
+    dictate: { answer: string; feedback: string }[]
     translate: { prompt: string; answer: string; variants?: string[]; feedback: string }
   }
   mission: { prompt: string; criteria: string[]; sample: string }

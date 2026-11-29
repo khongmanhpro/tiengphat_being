@@ -28,8 +28,8 @@ export const advanced: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'Vous pouvez arriver à ___ de quinze heures.', options: ['pendant', 'partir', 'jusqu’à'], answer: 'partir', feedback: 'À partir de là một cụm cố định chỉ mốc bắt đầu.' },
-      order: { prompt: 'Xếp câu “Bữa sáng đã bao gồm trong giá.”', words: ['compris', 'Le petit déjeuner', 'est'], answer: 'Le petit déjeuner est compris.', feedback: 'Sau chủ ngữ Le petit déjeuner, dùng est compris.' },
-      dictate: { answer: 'Il nous reste une chambre double.', feedback: 'Il nous reste giới thiệu số lượng còn lại. Chambre double là phòng đôi.' },
+      order: [{ prompt: 'Xếp câu “Bữa sáng đã bao gồm trong giá.”', words: ['compris', 'Le petit déjeuner', 'est'], answer: 'Le petit déjeuner est compris.', feedback: 'Sau chủ ngữ Le petit déjeuner, dùng est compris.' }],
+      dictate: [{ answer: 'Il nous reste une chambre double.', feedback: 'Il nous reste giới thiệu số lượng còn lại. Chambre double là phòng đôi.' }],
       translate: { prompt: 'Tôi muốn đặt một phòng cho hai người.', answer: 'Je voudrais réserver une chambre pour deux personnes.', variants: ['J’aimerais réserver une chambre pour deux personnes.'], feedback: 'Réserver là đặt trước. Pour deux personnes là cho hai người.' },
     },
     mission: { prompt: 'Gọi cho khách sạn để đặt phòng cho hai người trong hai đêm. Hỏi bữa sáng đã bao gồm chưa.', criteria: ['Nêu số khách', 'Có hai mốc ngày hoặc hai đêm', 'Hỏi về bữa sáng'], sample: 'Bonjour, je voudrais réserver une chambre pour deux personnes, de vendredi à dimanche. Le petit déjeuner est-il compris ?' },
@@ -62,8 +62,8 @@ export const advanced: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'Quand je travaillais au service client, je ___ des réclamations tous les jours.', options: ['traiterai', 'traitais', 'traite'], answer: 'traitais', feedback: 'Tous les jours và travaillais đặt thói quen trong quá khứ. Dùng traitais.' },
-      order: { prompt: 'Xếp câu “Tôi đã kiểm tra hồ sơ.”', words: ['le dossier', 'J’ai', 'vérifié'], answer: 'J’ai vérifié le dossier.', feedback: 'Passé composé của vérifier dùng ai + vérifié sau je.' },
-      dictate: { answer: 'Je lui ai proposé une solution.', feedback: 'Lui đứng trước trợ động từ ai, vì nó chỉ người nhận đề xuất.' },
+      order: [{ prompt: 'Xếp câu “Tôi đã kiểm tra hồ sơ.”', words: ['le dossier', 'J’ai', 'vérifié'], answer: 'J’ai vérifié le dossier.', feedback: 'Passé composé của vérifier dùng ai + vérifié sau je.' }],
+      dictate: [{ answer: 'Je lui ai proposé une solution.', feedback: 'Lui đứng trước trợ động từ ai, vì nó chỉ người nhận đề xuất.' }],
       translate: { prompt: 'Tôi đã học cách giữ bình tĩnh.', answer: 'J’ai appris à rester calme.', feedback: 'Cấu trúc apprendre à đi với động từ nguyên mẫu: apprendre à rester.' },
     },
     mission: { prompt: 'Kể một tình huống bạn từng giúp khách hàng hoặc đồng nghiệp. Nêu trách nhiệm, hành động và điều học được.', criteria: ['Nêu vai trò trước đó', 'Có một hành động cụ thể', 'Có bài học rút ra'], sample: 'Dans mon précédent poste, je répondais aux clients. Un jour, j’ai corrigé une erreur de réservation. J’ai appris à vérifier les détails avec le client.' },
@@ -95,8 +95,8 @@ export const advanced: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'Cette mesure fonctionnera à condition que le réseau ___ fiable.', options: ['soit', 'est', 'sera'], answer: 'soit', feedback: 'Sau à condition que, dùng subjonctif. Với le réseau, être thành soit.' },
-      order: { prompt: 'Xếp câu “Vì thế nên thử nghiệm biện pháp này.”', words: ['cette mesure', 'de tester', 'D’où l’intérêt'], answer: 'D’où l’intérêt de tester cette mesure.', feedback: 'D’où l’intérêt de đứng trước động từ nguyên mẫu tester.' },
-      dictate: { answer: 'Certes, mais la mesure a un coût.', feedback: 'Certes mở phần thừa nhận, mais chuyển sang ý đối lập. Coût có dấu mũ.' },
+      order: [{ prompt: 'Xếp câu “Vì thế nên thử nghiệm biện pháp này.”', words: ['cette mesure', 'de tester', 'D’où l’intérêt'], answer: 'D’où l’intérêt de tester cette mesure.', feedback: 'D’où l’intérêt de đứng trước động từ nguyên mẫu tester.' }],
+      dictate: [{ answer: 'Certes, mais la mesure a un coût.', feedback: 'Certes mở phần thừa nhận, mais chuyển sang ý đối lập. Coût có dấu mũ.' }],
       translate: { prompt: 'Điều quan trọng sẽ là đo tác động lên giao thông.', answer: 'L’enjeu serait de mesurer les effets sur le trafic.', variants: ['L’enjeu serait de mesurer l’effet sur le trafic.', 'L’enjeu serait de mesurer l’impact sur le trafic.'], feedback: 'L’enjeu serait de diễn đạt điều quan trọng cần làm trong một tình huống giả định.' },
     },
     mission: { prompt: 'Nêu quan điểm về việc miễn phí phương tiện công cộng cuối tuần. Đưa ra một lợi ích, một giới hạn và một cách kiểm tra kết quả.', criteria: ['Có lợi ích', 'Thừa nhận một giới hạn', 'Có phương án đánh giá'], sample: 'La gratuité pourrait réduire l’usage de la voiture, à condition que les bus passent plus souvent. Certes, la mesure a un coût. D’où l’intérêt de tester ses effets pendant trois mois.' },
@@ -128,8 +128,8 @@ export const advanced: Lesson[] = [
     },
     exercises: {
       fill: { prompt: 'La tendance paraît nette. Encore ___ vérifier qu’elle se maintient.', options: ['il faut', 'faut-il', 'fallait'], answer: 'faut-il', feedback: 'Encore faut-il là cách đảo chủ ngữ cố định trong cụm này.' },
-      order: { prompt: 'Xếp câu “Cần diễn đạt kết luận này thận trọng hơn.”', words: ['cette conclusion', 'de nuancer', 'Il convient'], answer: 'Il convient de nuancer cette conclusion.', feedback: 'Il convient de đi với nguyên mẫu nuancer, rồi mới đến đối tượng.' },
-      dictate: { answer: 'Autrement dit, ces résultats restent provisoires.', feedback: 'Restent và provisoires hòa hợp với ces résultats ở số nhiều.' },
+      order: [{ prompt: 'Xếp câu “Cần diễn đạt kết luận này thận trọng hơn.”', words: ['cette conclusion', 'de nuancer', 'Il convient'], answer: 'Il convient de nuancer cette conclusion.', feedback: 'Il convient de đi với nguyên mẫu nuancer, rồi mới đến đối tượng.' }],
+      dictate: [{ answer: 'Autrement dit, ces résultats restent provisoires.', feedback: 'Restent và provisoires hòa hợp với ces résultats ở số nhiều.' }],
       translate: { prompt: 'Vẫn cần phân biệt tương quan và quan hệ nhân quả.', answer: 'Encore faut-il distinguer corrélation et causalité.', variants: ['Encore faut-il distinguer la corrélation de la causalité.', 'Il reste à distinguer la corrélation de la causalité.'], feedback: 'Distinguer X et Y hoặc distinguer X de Y đều diễn đạt được sự phân biệt.' },
     },
     mission: { prompt: 'Trong 2–4 câu, thừa nhận kết quả nghiên cứu, nêu một điểm yếu của phương pháp và đề xuất cách kiểm chứng.', criteria: ['Thừa nhận kết quả quan sát', 'Nêu giới hạn của mẫu hoặc phương pháp', 'Đề xuất kiểm chứng'], sample: 'L’étude met en évidence une association, mais il convient de la nuancer, dans la mesure où les participants se sont portés volontaires. Une étude reposant sur une répartition aléatoire permettrait de mieux évaluer un éventuel effet causal.' },
