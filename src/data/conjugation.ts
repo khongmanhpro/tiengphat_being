@@ -70,6 +70,15 @@ export const conjugations: Record<string, ConjugationTable[]> = {
       note: 'Devoir ở passé composé (j’ai dû) nói đã buộc phải làm gì trong quá khứ. Participe passé dû mang dấu mũ ở giống đực số ít, nhưng due/dus/dues (giống cái/số nhiều) không có dấu.',
     },
   ],
+  // "retour_experience" (B2) — pouvoir au conditionnel passé (on aurait pu), diễn đạt điều
+  // đáng lẽ đã có thể xảy ra nhưng không xảy ra.
+  retour_experience: [
+    {
+      verb: 'pouvoir', group: 'irregular', tense: 'Conditionnel passé', level: 'B2',
+      forms: [['j’', 'aurais pu'], ['tu', 'aurais pu'], ['il / elle / on', 'aurait pu'], ['nous', 'aurions pu'], ['vous', 'auriez pu'], ['ils / elles', 'auraient pu']],
+      note: 'Conditionnel passé = conditionnel présent của avoir/être + participe passé: diễn đạt điều đáng lẽ đã có thể xảy ra nhưng không xảy ra, ví dụ on aurait pu mieux anticiper.',
+    },
+  ],
   // "passe" (A2) contrasts imparfait (background) with passé composé (event),
   // using avoir/être, a regular -er verb with each auxiliary, and the irregular faire.
   passe: [

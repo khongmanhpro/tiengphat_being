@@ -97,6 +97,12 @@ export const advanced: Lesson[] = [
       ['Certes, mais…', 'Đúng là vậy, nhưng…', '/sɛʁt mɛ/', 'se(r)t me', '⚖️', 'Certes, mais la mesure a un coût.', 'Đúng vậy, nhưng biện pháp này có chi phí.'],
       ['D’où l’intérêt de…', 'Vì thế nên…', '/du lɛ̃.te.ʁɛ də/', 'đu lâng-tê-re đơ', '🧪', 'D’où l’intérêt de tester cette mesure.', 'Vì thế nên thử nghiệm biện pháp này.'],
       ['L’enjeu serait de…', 'Điều quan trọng sẽ là…', '/lɑ̃.ʒø sə.ʁɛ də/', 'lăng-giơ sơ-re đơ', '🎯', 'L’enjeu serait de mesurer les effets sur le trafic.', 'Điều quan trọng sẽ là đo tác động lên giao thông.'],
+      ['La ville envisage de rendre les transports gratuits.', 'Thành phố cân nhắc miễn phí phương tiện công cộng.', '/la vil ɑ̃.vi.ʒaʒ də ʁɑ̃dʁ le tʁɑ̃s.pɔʁ ɡʁa.tɥi/', 'la vil ăng-vi-zaj đơ răng-đr lê trăngx-por gra-tuy-i', '🚌', 'La ville envisage de rendre le parking gratuit.', 'Thành phố cân nhắc miễn phí bãi đỗ xe.'],
+      ['Qu’en pensez-vous ?', 'Bạn nghĩ sao về việc đó?', '/kɑ̃ pɑ̃.se vu/', 'căng păng-xê vu', '❓', 'Qu’en pensez-vous, franchement ?', 'Bạn thật sự nghĩ sao về việc đó?'],
+      ['Réduire l’usage de la voiture', 'Giảm việc sử dụng ô tô', '/ʁe.dɥiʁ ly.zaʒ də la vwa.tyʁ/', 'rê-đuy-ir luy-zaj đơ la voa-tuyr', '🚗', 'Cela pourrait réduire l’usage de la voiture.', 'Việc đó có thể giảm việc sử dụng ô tô.'],
+      ['Les bus passent assez souvent.', 'Xe buýt chạy đủ thường xuyên.', '/le bys pas a.se su.vɑ̃/', 'lê buys pax a-xê xu-văng', '🚍', 'À condition que les bus passent assez souvent.', 'Với điều kiện xe buýt chạy đủ thường xuyên.'],
+      ['Risque de coûter cher à la ville.', 'Có thể tốn nhiều tiền của thành phố.', '/ʁisk də ku.te ʃɛʁ a la vil/', 'rixk đơ cu-tê she(r) a la vil', '💸', 'Cette mesure risque de coûter cher.', 'Biện pháp này có thể tốn nhiều tiền.'],
+      ['Mesurer les effets sur le trafic.', 'Đo tác động lên giao thông.', '/mə.zy.ʁe le.zɛ.fɛ syʁ lə tʁa.fik/', 'mơ-zuy-rê lê-zê-fe suy(r) lơ tra-fic', '📊', 'Il faut mesurer les effets sur le trafic.', 'Cần đo tác động lên giao thông.'],
     ],
     pronunciation: { title: 'Âm mũi và chỗ ngắt trong lập luận', tip: 'Trong condition, hai âm /ɔ̃/ vang qua mũi. Ngắt ngắn sau Certes để người nghe nhận ra phần nhượng bộ, rồi nhấn nhẹ vào mais.', target: 'Certes, mais la mesure a un coût.', pairs: [['beau', 'bon'], ['dessus', 'dessous']] },
     grammar: {
