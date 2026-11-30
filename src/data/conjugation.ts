@@ -54,6 +54,14 @@ export const conjugations: Record<string, ConjugationTable[]> = {
       note: 'Partir mất phụ âm cuối -t- ở số ít (je pars, il part) nhưng giữ lại trong gốc part- ở số nhiều (nous partons).',
     },
   ],
+  // "remise" (A2) — pouvoir au conditionnel présent, dùng để xin xỏ lịch sự (vous pourriez...).
+  remise: [
+    {
+      verb: 'pouvoir', group: 'irregular', tense: 'Conditionnel présent', level: 'A2',
+      forms: [['je', 'pourrais'], ['tu', 'pourrais'], ['il / elle / on', 'pourrait'], ['nous', 'pourrions'], ['vous', 'pourriez'], ['ils / elles', 'pourraient']],
+      note: 'Conditionnel dùng để xin xỏ lịch sự: vous pourriez + nguyên mẫu. Gốc pourr- (bất quy tắc) + đuôi imparfait -ais/-ais/-ait/-ions/-iez/-aient.',
+    },
+  ],
   // "passe" (A2) contrasts imparfait (background) with passé composé (event),
   // using avoir/être, a regular -er verb with each auxiliary, and the irregular faire.
   passe: [

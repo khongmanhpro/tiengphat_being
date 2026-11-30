@@ -18,6 +18,12 @@ export const advanced: Lesson[] = [
       ['Il nous reste…', 'Chúng tôi còn…', '/il nu ʁɛst/', 'il nu rest', '🛏️', 'Il nous reste une chambre libre.', 'Chúng tôi còn một phòng trống.'],
       ['Le petit déjeuner est compris.', 'Bữa sáng đã gồm trong giá.', '/lə pə.ti de.ʒø.ne ɛ kɔ̃.pʁi/', 'lơ pơ-ti đê-giơ-nê e công-pri', '🥐', 'Le petit déjeuner est compris dans le prix.', 'Bữa sáng đã bao gồm trong giá.'],
       ['À partir de…', 'Từ… trở đi', '/a paʁ.tiʁ də/', 'a par-ti(r) đơ', '🕒', 'Vous pouvez arriver à partir de quinze heures.', 'Bạn có thể đến từ 15 giờ trở đi.'],
+      ['Hôtel des Lilas, bonjour !', 'Khách sạn des Lilas xin chào!', '/o.tɛl de li.la bɔ̃.ʒuʁ/', 'ô-tel đê li-la bông-giua', '🏨', 'Hôtel des Lilas, bonjour, je vous écoute.', 'Khách sạn des Lilas xin chào, tôi nghe đây.'],
+      ['Pour deux personnes', 'Cho hai người', '/puʁ dø pɛʁ.sɔn/', 'pu(r) đơ per-xon', '👫', 'Une chambre pour deux personnes.', 'Một phòng cho hai người.'],
+      ['De vendredi à dimanche.', 'Từ thứ Sáu đến Chủ nhật.', '/də vɑ̃.dʁə.di a di.mɑ̃ʃ/', 'đơ văng-đrơ-đi a đi-măngsh', '📅', 'De lundi à mercredi.', 'Từ thứ Hai đến thứ Tư.'],
+      ['À quelle heure peut-on arriver ?', 'Chúng tôi có thể đến lúc mấy giờ?', '/a kɛ.lœʁ pø.tɔ̃.na.ʁi.ve/', 'a kel-ơ(r) pơ-tông-na-ri-vê', '🕓', 'À quelle heure peut-on arriver au plus tôt ?', 'Chúng tôi có thể đến sớm nhất lúc mấy giờ?'],
+      ['À quel nom est la réservation ?', 'Phòng đặt dưới tên nào ạ?', '/a kɛl nɔ̃ ɛ la ʁe.zɛʁ.va.sjɔ̃/', 'a kel nông e la rê-zer-va-xi-ông', '📝', 'C’est à quel nom, s’il vous plaît ?', 'Đặt dưới tên nào ạ?'],
+      ['une chambre double', 'một phòng đôi', '/yn ʃɑ̃bʁ dubl/', 'uyn shăm-br đubl', '🛏️', 'Nous avons une chambre double libre.', 'Chúng tôi còn một phòng đôi trống.'],
     ],
     pronunciation: { title: 'Âm /ʁ/ trong réserver', tip: 'Nâng nhẹ phần sau của lưỡi gần vòm mềm, cho luồng hơi đi qua. Trong chambre, giữ /ɑ̃/ qua mũi rồi khép môi cho /b/.', target: 'Je voudrais réserver une chambre pour deux personnes.', pairs: [['tu', 'tout'], ['rat', 'rang']] },
     grammar: {
