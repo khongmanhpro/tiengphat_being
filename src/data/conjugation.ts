@@ -16,6 +16,44 @@ export type ConjugationTable = {
  * empty for a lesson id simply means no structured table has been authored for it yet.
  */
 export const conjugations: Record<string, ConjugationTable[]> = {
+  // "corps" (A1) — avoir présent, dùng cho avoir mal à + nơi đau và avoir l'air + tính từ.
+  corps: [
+    {
+      verb: 'avoir', group: 'auxiliary', tense: 'Présent', level: 'A1',
+      forms: [['je', 'ai'], ['tu', 'as'], ['il / elle / on', 'a'], ['nous', 'avons'], ['vous', 'avez'], ['ils / elles', 'ont']],
+      note: 'Avoir mal à + nơi đau (j’ai mal à la tête) và avoir l’air + tính từ (tu as l’air fatiguée) đều chia avoir theo chủ ngữ.',
+    },
+  ],
+  // "metier" (A1) — être présent (je suis + nghề nghiệp) và một động từ -er đều (travailler),
+  // cả hai xuất hiện trực tiếp trong hội thoại (je travaille / vous travaillez).
+  metier: [
+    {
+      verb: 'être', group: 'auxiliary', tense: 'Présent', level: 'A1',
+      forms: [['je', 'suis'], ['tu', 'es'], ['il / elle / on', 'est'], ['nous', 'sommes'], ['vous', 'êtes'], ['ils / elles', 'sont']],
+      note: 'Je suis + nghề nghiệp để giới thiệu nghề của mình, không cần mạo từ un/une trước nghề.',
+    },
+    {
+      verb: 'travailler', group: '-er', tense: 'Présent', level: 'A1',
+      forms: [['je', 'travaille'], ['tu', 'travailles'], ['il / elle / on', 'travaille'], ['nous', 'travaillons'], ['vous', 'travaillez'], ['ils / elles', 'travaillent']],
+      note: 'Động từ -er đều: bỏ đuôi -er khỏi nguyên mẫu, thêm -e/-es/-e/-ons/-ez/-ent vào gốc (travaill-).',
+    },
+  ],
+  // "nombres" (A1) — prendre présent (je prends un kilo…), bất quy tắc nhưng rất thường dùng.
+  nombres: [
+    {
+      verb: 'prendre', group: 'irregular', tense: 'Présent', level: 'A1',
+      forms: [['je', 'prends'], ['tu', 'prends'], ['il / elle / on', 'prend'], ['nous', 'prenons'], ['vous', 'prenez'], ['ils / elles', 'prennent']],
+      note: 'Prendre bất quy tắc: ba dạng số ít đọc giống nhau (prends/prends/prend), nhưng số nhiều đổi gốc thành pren-/prenn-.',
+    },
+  ],
+  // "bus" (A1) — partir présent (le bus part dans dix minutes), bất quy tắc kiểu "boot verb".
+  bus: [
+    {
+      verb: 'partir', group: 'irregular', tense: 'Présent', level: 'A1',
+      forms: [['je', 'pars'], ['tu', 'pars'], ['il / elle / on', 'part'], ['nous', 'partons'], ['vous', 'partez'], ['ils / elles', 'partent']],
+      note: 'Partir mất phụ âm cuối -t- ở số ít (je pars, il part) nhưng giữ lại trong gốc part- ở số nhiều (nous partons).',
+    },
+  ],
   // "passe" (A2) contrasts imparfait (background) with passé composé (event),
   // using avoir/être, a regular -er verb with each auxiliary, and the irregular faire.
   passe: [
