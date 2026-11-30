@@ -79,6 +79,15 @@ export const conjugations: Record<string, ConjugationTable[]> = {
       note: 'Conditionnel passé = conditionnel présent của avoir/être + participe passé: diễn đạt điều đáng lẽ đã có thể xảy ra nhưng không xảy ra, ví dụ on aurait pu mieux anticiper.',
     },
   ],
+  // "analyse_litteraire" (C1) — avoir au présent du subjonctif, trợ động từ cho subjonctif
+  // passé (que l'auteur ait choisi…), diễn đạt một hành động đã hoàn tất mà người nói đánh giá.
+  analyse_litteraire: [
+    {
+      verb: 'avoir', group: 'auxiliary', tense: 'Présent du subjonctif (trợ động từ cho subjonctif passé)', level: 'C1',
+      forms: [['que j’', 'aie'], ['que tu', 'aies'], ['qu’il / elle / on', 'ait'], ['que nous', 'ayons'], ['que vous', 'ayez'], ['qu’ils / elles', 'aient']],
+      note: 'Subjonctif passé = avoir/être ở subjonctif présent + participe passé, diễn đạt một hành động đã hoàn tất mà người nói đánh giá hoặc nghi ngờ: que l’auteur ait choisi de suspendre le récit.',
+    },
+  ],
   // "passe" (A2) contrasts imparfait (background) with passé composé (event),
   // using avoir/être, a regular -er verb with each auxiliary, and the irregular faire.
   passe: [
