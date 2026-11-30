@@ -58,6 +58,12 @@ export const advanced: Lesson[] = [
       ['Je m’occupais de…', 'Tôi từng phụ trách…', '/ʒə mɔ.ky.pɛ də/', 'giơ mo-kuy-pe đơ', '📋', 'Je m’occupais des demandes des clients.', 'Tôi phụ trách các yêu cầu của khách.'],
       ['Proposer une solution', 'Đề xuất giải pháp', '/pʁɔ.po.ze yn sɔ.ly.sjɔ̃/', 'pro-pô-zê uyn so-luy-xiông', '💡', 'Je lui ai proposé une solution.', 'Tôi đã đề xuất một giải pháp cho họ.'],
       ['Apprendre à rester calme', 'Học cách giữ bình tĩnh', '/a.pʁɑ̃dʁ a ʁɛs.te kalm/', 'a-prăng-đr a res-tê kalm', '🧘', 'J’ai appris à rester calme.', 'Tôi đã học cách giữ bình tĩnh.'],
+      ['Pourriez-vous me parler de votre expérience ?', 'Bạn có thể kể về kinh nghiệm của mình không?', '/pu.ʁje vu mə paʁ.le də vɔtʁ ɛks.pe.ʁjɑ̃s/', 'pu-ri-ê vu mơ par-lê đơ vot(r) ex-pê-ri-ăngx', '💬', 'Pourriez-vous me parler d’un défi que vous avez relevé ?', 'Bạn có thể kể về một thử thách bạn đã vượt qua không?'],
+      ['Avez-vous un exemple concret ?', 'Bạn có ví dụ cụ thể không?', '/a.ve vu ɛ̃.nɛɡ.zɑ̃pl kɔ̃.kʁɛ/', 'a-vê vu eng-nex-găngpl công-cre', '❓', 'Avez-vous un exemple précis ?', 'Bạn có ví dụ rõ ràng hơn không?'],
+      ['Un client a signalé une erreur.', 'Một khách báo lỗi.', '/ɛ̃ kli.jɑ̃ a si.ɲa.le y.nɛ.ʁœʁ/', 'eng cli-ăng a xi-nha-lê uy-nê-rơ(r)', '⚠️', 'Un client a signalé une erreur sur sa facture.', 'Một khách báo lỗi trên hóa đơn.'],
+      ['J’ai vérifié le dossier.', 'Tôi đã kiểm tra hồ sơ.', '/ʒe ve.ʁi.fje lə dɔ.sje/', 'giê vê-ri-fi-ê lơ đô-xi-ê', '📁', 'J’ai vérifié le dossier avant de répondre.', 'Tôi đã kiểm tra hồ sơ trước khi trả lời.'],
+      ['Qu’avez-vous appris de cette situation ?', 'Bạn học được gì từ tình huống đó?', '/ka.ve vu a.pʁi də sɛt si.ty.a.sjɔ̃/', 'ca-vê vu a-pri đơ xet xi-tuy-a-xi-ông', '🎓', 'Qu’avez-vous appris de cette expérience ?', 'Bạn học được gì từ trải nghiệm đó?'],
+      ['Poser les bonnes questions', 'Đặt câu hỏi phù hợp', '/po.ze le bɔn kɛs.tjɔ̃/', 'pô-zê lê bon kex-ti-ông', '❓', 'Il faut poser les bonnes questions.', 'Cần đặt câu hỏi phù hợp.'],
     ],
     pronunciation: { title: 'Âm /y/ trong solution', tip: 'Nói “i” rồi tròn môi để lấy /y/. Ở âm cuối /sjɔ̃/, để hơi thoát qua mũi và không bật “ng”.', target: 'Je lui ai proposé une solution.', pairs: [['tu', 'tout'], ['dessus', 'dessous']] },
     grammar: {

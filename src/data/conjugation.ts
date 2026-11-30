@@ -62,6 +62,14 @@ export const conjugations: Record<string, ConjugationTable[]> = {
       note: 'Conditionnel dùng để xin xỏ lịch sự: vous pourriez + nguyên mẫu. Gốc pourr- (bất quy tắc) + đuôi imparfait -ais/-ais/-ait/-ions/-iez/-aient.',
     },
   ],
+  // "transport_corresp" (B1) — devoir au passé composé (j'ai dû), nói đã buộc phải làm gì.
+  transport_corresp: [
+    {
+      verb: 'devoir', group: 'irregular', tense: 'Passé composé', level: 'B1',
+      forms: [['j’', 'ai dû'], ['tu', 'as dû'], ['il / elle / on', 'a dû'], ['nous', 'avons dû'], ['vous', 'avez dû'], ['ils / elles', 'ont dû']],
+      note: 'Devoir ở passé composé (j’ai dû) nói đã buộc phải làm gì trong quá khứ. Participe passé dû mang dấu mũ ở giống đực số ít, nhưng due/dus/dues (giống cái/số nhiều) không có dấu.',
+    },
+  ],
   // "passe" (A2) contrasts imparfait (background) with passé composé (event),
   // using avoir/être, a regular -er verb with each auxiliary, and the irregular faire.
   passe: [
