@@ -3,6 +3,7 @@ export type Level = typeof levels[number]
 export type Topic = [id: string, title: string, icon: string, description: string]
 export const curriculum: Record<Level, { name: string; description: string; topics: Topic[] }> = {
   A1: { name: 'Nhập môn', description: 'Chào hỏi, hỏi thông tin và tự tin nói những câu đầu tiên.', topics: [
+    ['demarrage', 'Từ vựng khởi động', 'message', 'Những câu đầu tiên cần biết: chào hỏi, être/avoir và yêu cầu lịch sự'],
     ['bonjour', 'Chào hỏi & giới thiệu', 'message', 'Chào hỏi, nói tên và hỏi thăm người đối diện'],
     ['sons', 'Phát âm & bảng chữ cái', 'audio', 'Đánh vần tên và phân biệt những âm dễ nhầm'],
     ['heure', 'Số, giờ & ngày tháng', 'clock', 'Hỏi giờ, đọc ngày và hẹn gặp'],

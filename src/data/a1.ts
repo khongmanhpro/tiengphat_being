@@ -156,4 +156,45 @@ export const a1: Lesson[] = [
     },
     mission: { prompt: 'Gọi một bữa sáng gồm đồ uống và đồ ăn. Nói bạn sẽ dùng tại chỗ hay mang đi.', criteria: ['Có hai món', 'Dùng Je voudrais', 'Nói rõ dùng tại chỗ hay mang đi'], sample: 'Je voudrais un thé et un croissant, à emporter, s’il vous plaît.' },
   },
+  {
+    id: 'demarrage', level: 'A1', minutes: 7,
+    context: 'Bạn vừa đến nơi lưu trú lần đầu tại Pháp và làm quen những câu nói đầu tiên.',
+    role: 'Léo, nhân viên lễ tân', opening: 'Bonjour ! Vous êtes combien ?', hint: 'Bonjour ! Je suis seule, merci.',
+    listen: { prompt: 'Linh đặt phòng bao nhiêu đêm?', options: ['Một đêm', 'Hai đêm', 'Ba đêm'], correct: 1 },
+    dialogue: [
+      ['Léo', 'Bonjour ! Vous êtes combien ?', 'Xin chào! Các bạn có bao nhiêu người?'],
+      ['Linh', 'Bonjour ! Je suis seule, merci.', 'Xin chào! Tôi đi một mình, cảm ơn.'],
+      ['Léo', 'Vous avez une réservation ?', 'Bạn có đặt phòng không?'],
+      ['Linh', 'Oui, j’ai une réservation pour deux nuits.', 'Vâng, tôi có đặt phòng hai đêm.'],
+      ['Léo', 'Votre passeport, s’il vous plaît.', 'Làm ơn cho xem hộ chiếu của bạn.'],
+      ['Linh', 'Voici. Merci, au revoir !', 'Đây ạ. Cảm ơn, tạm biệt!'],
+    ],
+    chunks: [
+      ['Bonjour !', 'Xin chào!', '/bɔ̃.ʒuʁ/', 'bông-giua', '👋', 'Bonjour, madame !', 'Xin chào, cô/bà!'],
+      ['Je suis seule.', 'Tôi đi một mình.', '/ʒə sɥi sœl/', 'giơ suy xơl', '🧍', 'Je suis seul.', 'Tôi đi một mình. (nam)'],
+      ['J’ai une réservation.', 'Tôi có đặt phòng.', '/ʒe yn ʁe.zɛʁ.va.sjɔ̃/', 'giê uyn rê-zer-va-xi-ông', '📅', 'J’ai une réservation pour trois nuits.', 'Tôi có đặt phòng ba đêm.'],
+      ['S’il vous plaît.', 'Làm ơn / xin vui lòng.', '/sil vu plɛ/', 'xin vu ple', '🙏', 'Votre passeport, s’il vous plaît.', 'Làm ơn cho xem hộ chiếu của bạn.'],
+      ['Merci, au revoir !', 'Cảm ơn, tạm biệt!', '/mɛʁ.si o ʁə.vwaʁ/', 'mer-xi ô rơ-voa(r)', '👋', 'Merci beaucoup, au revoir !', 'Cảm ơn nhiều, tạm biệt!'],
+    ],
+    pronunciation: { title: 'Âm mũi /ɔ̃/ trong bonjour và réservation', tip: 'Bonjour và réservation đều có âm mũi /ɔ̃/. Để hơi thoát qua mũi, miệng tròn, đừng bật thêm âm "ng" như tiếng Việt.', target: 'Bonjour ! Vous êtes combien ?', pairs: [['beau', 'bon'], ['tu', 'tout']] },
+    grammar: {
+      examples: [['Je suis seule, merci.', 'Tôi đi một mình, cảm ơn.'], ['J’ai une réservation pour deux nuits.', 'Tôi có đặt phòng hai đêm.']],
+      question: 'Je suis và j’ai khác nhau thế nào?',
+      rule: 'Être (je suis) và avoir (j’ai) là hai động từ nền tảng nhất tiếng Pháp. Je suis + tính từ/danh từ mô tả bản thân. J’ai + danh từ nói về thứ mình có.',
+      rows: [['je suis / vous êtes', 'là (mô tả bản thân)'], ['j’ai / vous avez', 'có (sở hữu)']],
+    },
+    exercises: {
+      fill: { prompt: 'Je ___ une réservation pour deux nuits.', options: ['ai', 'suis', 'es'], answer: 'ai', feedback: 'Có cái gì (réservation) dùng avoir: j’ai, không dùng être.' },
+      order: [
+        { prompt: 'Xếp câu “Vâng, tôi có đặt phòng hai đêm.”', words: ['pour deux nuits.', 'une réservation', 'Oui, j’ai'], answer: 'Oui, j’ai une réservation pour deux nuits.', feedback: 'J’ai + danh từ nói về thứ mình có, đặt ngay sau chủ ngữ.' },
+        { prompt: 'Xếp câu “Xin chào! Các bạn có bao nhiêu người?”', words: ['combien ?', 'Vous êtes', 'Bonjour !'], answer: 'Bonjour ! Vous êtes combien ?', feedback: 'Vous êtes combien ? hỏi số lượng người một cách thân thiện khi đón khách.' },
+      ],
+      dictate: [
+        { answer: 'Votre passeport, s’il vous plaît.', feedback: 'S’il vous plaît là cách yêu cầu lịch sự, đặt ở cuối câu.' },
+        { answer: 'Bonjour ! Je suis seule, merci.', feedback: 'Je suis + tính từ mô tả bản thân (seule = một mình).' },
+      ],
+      translate: { prompt: 'Tôi có đặt phòng hai đêm.', answer: 'J’ai une réservation pour deux nuits.', feedback: 'J’ai + danh từ nói về thứ mình có.' },
+    },
+    mission: { prompt: 'Chào một người lạ lần đầu: chào hỏi, nói về mình (một mình/đi cùng ai), và cảm ơn khi tạm biệt.', criteria: ['Chào bằng bonjour', 'Dùng je suis hoặc j’ai để nói về mình'], sample: 'Bonjour ! Je suis seul. J’ai une réservation. Merci, au revoir !' },
+  },
 ]

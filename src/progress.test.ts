@@ -110,16 +110,16 @@ describe('missingPrerequisites / unlocked', () => {
 
 describe('nextLesson', () => {
   it('defaults to the first lesson of the starting level', () => {
-    expect(nextLesson(initial).id).toBe('bonjour')
+    expect(nextLesson(initial).id).toBe('demarrage')
   })
 
   it('keeps the selected lesson while it is incomplete and unlocked', () => {
-    const progressed: Progress = { ...initial, selected: 'sons', completed: ['bonjour'] }
+    const progressed: Progress = { ...initial, selected: 'sons', completed: ['demarrage', 'bonjour'] }
     expect(nextLesson(progressed).id).toBe('sons')
   })
 
   it('falls back to the next incomplete, unlocked lesson once selected is done', () => {
-    const progressed: Progress = { ...initial, selected: 'bonjour', completed: ['bonjour'] }
+    const progressed: Progress = { ...initial, selected: 'bonjour', completed: ['demarrage', 'bonjour'] }
     expect(nextLesson(progressed).id).toBe('sons')
   })
 })
